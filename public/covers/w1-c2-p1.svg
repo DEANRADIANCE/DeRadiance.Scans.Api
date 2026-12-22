@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1120" viewBox="0 0 800 1120">
+  <rect width="800" height="1120" fill="#111827"/>
+  <rect x="30" y="30" width="740" height="320" rx="12" fill="#1e293b" stroke="#334155" stroke-width="3"/>
+  <rect x="30" y="375" width="355" height="340" rx="12" fill="#1f2937" stroke="#334155" stroke-width="3"/>
+  <rect x="415" y="375" width="355" height="340" rx="12" fill="#1f2937" stroke="#334155" stroke-width="3"/>
+  <rect x="30" y="740" width="740" height="340" rx="12" fill="#0f172a" stroke="#e11d48" stroke-width="3"/>
+  <text x="60" y="190" fill="#f8fafc" font-family="sans-serif" font-size="28" font-weight="700">Pendekar Langit — Ch. 2</text>
+  <text x="60" y="230" fill="#94a3b8" font-family="sans-serif" font-size="20">Halaman Komik #1</text>
+  <text x="60" y="920" fill="#fda4af" font-family="sans-serif" font-size="24" font-weight="600">"Petualangan baru baru saja dimulai..."</text>
+</svg>

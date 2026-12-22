@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="680" viewBox="0 0 480 680">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="680" fill="url(#bg)"/>
+  <rect x="28" y="28" width="424" height="624" rx="18" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+  <text x="48" y="90" fill="rgba(255,255,255,0.75)" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="3">DeRadiance.Scans</text>
+  <text x="48" y="340" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="800">Menjelajah Kosmos</text>
+  <text x="48" y="388" fill="rgba(255,255,255,0.8)" font-family="sans-serif" font-size="18">Buku Sains Populer</text>
+</svg>
