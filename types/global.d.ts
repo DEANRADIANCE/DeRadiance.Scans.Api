@@ -1,6 +1,6 @@
 declare module 'helmet' {
   import { RequestHandler } from 'express';
-  const helmet: () => RequestHandler;
+  const helmet: (options?: Record<string, unknown>) => RequestHandler;
   export default helmet;
 }
 

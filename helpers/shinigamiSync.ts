@@ -16,7 +16,10 @@ let lastCatalogSync = 0;
 let lastCatalogError = 0;
 let catalogSyncPromise: Promise<void> | null = null;
 
-async function fetchJson<T>(url: string, timeoutMs = 15000): Promise<T> {
+async function fetchJson<T>(
+  url: string,
+  timeoutMs = process.env.VERCEL ? 8000 : 15000
+): Promise<T> {
   const res = await fetch(url, {
     headers: {
       Accept: "application/json",
@@ -224,6 +227,17 @@ export async function syncShinigamiCatalog(force = false): Promise<void> {
     return;
   }
   if (!force && now - lastCatalogError < ERROR_RETRY_MS) {
+    return;
+  }
+  // On Vercel serverless cold starts, serve the bundled db.json catalog immediately
+  // instead of blocking the response for full multi-page Shinigami sync.
+  if (
+    !force &&
+    process.env.VERCEL &&
+    lastCatalogSync === 0 &&
+    getDb().works.some((w) => w.source === "shinigami")
+  ) {
+    lastCatalogSync = now;
     return;
   }
   if (catalogSyncPromise) {
