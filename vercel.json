@@ -4,5 +4,11 @@
     "index.ts": {
       "includeFiles": "{data/db.json,public/**}"
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.ts"
+    }
+  ]
 }
