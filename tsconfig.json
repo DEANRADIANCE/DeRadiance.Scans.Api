@@ -16,6 +16,7 @@
   },
   "include": [
     "index.ts",
+    "api/**/*.ts",
     "data/**/*.ts",
     "helpers/**/*.ts",
     "middleware/**/*.ts",
