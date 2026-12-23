@@ -85,7 +85,7 @@ export interface ReadingHistoryRecord {
   read_at: string;
 }
 
-export interface KingBookDatabase {
+export interface DeRadianceDatabase {
   users: StoredUser[];
   genres: Genre[];
   works: WorkRecord[];

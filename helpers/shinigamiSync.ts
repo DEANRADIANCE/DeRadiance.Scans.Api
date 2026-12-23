@@ -1,10 +1,10 @@
 import { getDb, saveDb, slugify } from "../data/store";
 import type {
   ChapterRecord,
-  KingBookDatabase,
+  DeRadianceDatabase,
   WorkRecord,
   WorkStatus,
-} from "../types/kingbook";
+} from "../types/deradiance";
 
 const SHINIGAMI_BASE = (
   process.env.SHINIGAMI_API_URL || "https://api.shinigami.io/v1"
@@ -80,7 +80,7 @@ interface ShinigamiChapterDetail {
   };
 }
 
-function ensureGenre(db: KingBookDatabase, name: string, slugVal?: string): number | null {
+function ensureGenre(db: DeRadianceDatabase, name: string, slugVal?: string): number | null {
   const clean = name.trim();
   const slug = (slugVal || slugify(clean)).trim();
   if (!clean || !slug) return null;
@@ -108,7 +108,7 @@ function mapStatus(status?: number): WorkStatus {
 
 function upsertShinigamiManga(
   item: ShinigamiMangaItem,
-  db: KingBookDatabase,
+  db: DeRadianceDatabase,
   markFeaturedIfRecommended = true
 ): WorkRecord | null {
   if (!item.manga_id || !item.title) return null;

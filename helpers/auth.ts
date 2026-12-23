@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import type { AuthUser, StoredUser } from "../types/kingbook";
+import type { AuthUser, StoredUser } from "../types/deradiance";
 
 const SECRET = process.env.JWT_SECRET || "deradiance-scans-dev-secret-key-2026";
 const TOKEN_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days

@@ -6,7 +6,7 @@ import helmet from "helmet";
 import path from "path";
 import { initDb } from "./data/store";
 import { getPostgresStatus } from "./data/postgres";
-import kingbook from "./routers/kingbook";
+import deradianceRouter from "./routers/deradiance";
 
 const app = express();
 const PORT = process.env.PORT || 8000;
@@ -56,7 +56,7 @@ app.get("/api/health", (_req: Request, res: Response) => {
 });
 
 // DeRadiance.Scans & Shinigami.id backend API
-app.use("/api", kingbook);
+app.use("/api", deradianceRouter);
 
 app.use("/api", (_req: Request, res: Response) => {
   res.send({

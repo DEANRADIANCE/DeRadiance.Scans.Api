@@ -1,5 +1,5 @@
 import { Pool } from "pg";
-import type { KingBookDatabase } from "../types/kingbook";
+import type { DeRadianceDatabase } from "../types/deradiance";
 
 let pool: Pool | null = null;
 let pgConnected = false;
@@ -54,11 +54,11 @@ export async function initPostgresStore(): Promise<boolean> {
   }
 }
 
-export async function loadDbFromPostgres(): Promise<KingBookDatabase | null> {
+export async function loadDbFromPostgres(): Promise<DeRadianceDatabase | null> {
   if (!pgConnected) return null;
   try {
     const p = getPgPool();
-    const res = await p.query<{ data: KingBookDatabase }>(
+    const res = await p.query<{ data: DeRadianceDatabase }>(
       "SELECT data FROM deradiance_scans_store WHERE id = $1 LIMIT 1",
       ["main"]
     );
@@ -73,7 +73,7 @@ export async function loadDbFromPostgres(): Promise<KingBookDatabase | null> {
   }
 }
 
-export function saveDbToPostgres(db: KingBookDatabase): Promise<void> {
+export function saveDbToPostgres(db: DeRadianceDatabase): Promise<void> {
   if (!pgConnected) return Promise.resolve();
   const snapshot = JSON.stringify(db);
   writeQueue = writeQueue

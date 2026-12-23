@@ -4,21 +4,21 @@ import { hashPassword } from "../helpers/auth";
 import type {
   ChapterRecord,
   Genre,
-  KingBookDatabase,
+  DeRadianceDatabase,
   WorkRecord,
-} from "../types/kingbook";
+} from "../types/deradiance";
 
 const IS_VERCEL = Boolean(process.env.VERCEL);
 const BUNDLED_DATA_DIR = path.resolve(__dirname, "..", "data");
 const SEED_DB_PATH = path.join(BUNDLED_DATA_DIR, "db.json");
-const DATA_DIR = IS_VERCEL ? path.join("/tmp", "kingbook-data") : BUNDLED_DATA_DIR;
+const DATA_DIR = IS_VERCEL ? path.join("/tmp", "deradiance-data") : BUNDLED_DATA_DIR;
 const DB_PATH = path.join(DATA_DIR, "db.json");
 const PUBLIC_DIR = path.resolve(__dirname, "..", "public");
 const COVERS_DIR = IS_VERCEL
-  ? path.join("/tmp", "kingbook-covers")
+  ? path.join("/tmp", "deradiance-covers")
   : path.join(PUBLIC_DIR, "covers");
 const UPLOADS_DIR = IS_VERCEL
-  ? path.join("/tmp", "kingbook-uploads")
+  ? path.join("/tmp", "deradiance-uploads")
   : path.join(PUBLIC_DIR, "uploads");
 
 function ensureDirs(): void {
@@ -74,7 +74,7 @@ function writeComicPageSvg(
   return `/covers/${filename}`;
 }
 
-function createInitialDb(): KingBookDatabase {
+function createInitialDb(): DeRadianceDatabase {
   ensureDirs();
   const now = new Date().toISOString();
   const hourAgo = new Date(Date.now() - 3600 * 1000).toISOString();
@@ -399,9 +399,9 @@ function createInitialDb(): KingBookDatabase {
   };
 }
 
-let cachedDb: KingBookDatabase | null = null;
+let cachedDb: DeRadianceDatabase | null = null;
 
-function normalizeReaderOnlyDb(db: KingBookDatabase): boolean {
+function normalizeReaderOnlyDb(db: DeRadianceDatabase): boolean {
   let changed = false;
   for (const user of db.users) {
     if (user.role !== "pembaca") {
@@ -416,9 +416,9 @@ function normalizeReaderOnlyDb(db: KingBookDatabase): boolean {
   return changed;
 }
 
-let initPromise: Promise<KingBookDatabase> | null = null;
+let initPromise: Promise<DeRadianceDatabase> | null = null;
 
-export async function initDb(): Promise<KingBookDatabase> {
+export async function initDb(): Promise<DeRadianceDatabase> {
   if (cachedDb) return cachedDb;
   if (initPromise) return initPromise;
 
@@ -430,7 +430,7 @@ export async function initDb(): Promise<KingBookDatabase> {
       if (fs.existsSync(filePath)) {
         try {
           const raw = fs.readFileSync(filePath, "utf8");
-          cachedDb = JSON.parse(raw) as KingBookDatabase;
+          cachedDb = JSON.parse(raw) as DeRadianceDatabase;
           const normalized = normalizeReaderOnlyDb(cachedDb);
           if (normalized || (IS_VERCEL && filePath === SEED_DB_PATH)) {
             saveDb(cachedDb);
@@ -450,13 +450,13 @@ export async function initDb(): Promise<KingBookDatabase> {
   return initPromise;
 }
 
-export function getDb(): KingBookDatabase {
+export function getDb(): DeRadianceDatabase {
   ensureDirs();
   if (cachedDb) return cachedDb;
   if (fs.existsSync(DB_PATH)) {
     try {
       const raw = fs.readFileSync(DB_PATH, "utf8");
-      cachedDb = JSON.parse(raw) as KingBookDatabase;
+      cachedDb = JSON.parse(raw) as DeRadianceDatabase;
       return cachedDb;
     } catch {
       // Fallback to fresh seed if corrupted
@@ -467,7 +467,7 @@ export function getDb(): KingBookDatabase {
   return cachedDb;
 }
 
-export function saveDb(db: KingBookDatabase): void {
+export function saveDb(db: DeRadianceDatabase): void {
   ensureDirs();
   fs.writeFileSync(DB_PATH, JSON.stringify(db, null, 2), "utf8");
 }

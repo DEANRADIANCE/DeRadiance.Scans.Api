@@ -20,7 +20,7 @@ import type {
   SectionType,
   UserRole,
   WorkRecord,
-} from "../types/kingbook";
+} from "../types/deradiance";
 
 const router = Router();
 router.use(attachAuthContext);

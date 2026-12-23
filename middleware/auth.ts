@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import { getDb } from "../data/store";
 import { toPublicUser, verifyToken } from "../helpers/auth";
-import type { AuthUser, UserRole } from "../types/kingbook";
+import type { AuthUser, UserRole } from "../types/deradiance";
 
 export interface AuthenticatedRequest extends Request {
   authUser?: AuthUser;
